@@ -1,0 +1,125 @@
+@base = http://localhost:3000/api
+@json = application/json
+
+### Register
+POST {{base}}/auth/register
+Content-Type: {{json}}
+
+{
+  "name": "Zeyad",
+  "email": "zeyad@gmail.com",
+  "password": "12345678"
+}
+
+### Verify account
+PATCH {{base}}/auth/verify-account
+Content-Type: {{json}}
+
+{
+  "email": "zeyad@gmail.com",
+  "code": "123456"
+}
+
+### Login
+POST {{base}}/auth/login
+Content-Type: {{json}}
+
+{
+  "email": "zeyad@gmail.com",
+  "password": "12345678"
+}
+
+### Send OTP
+POST {{base}}/auth/send-otp
+Content-Type: {{json}}
+
+{
+  "email": "zeyad@gmail.com"
+}
+
+### Reset password
+POST {{base}}/auth/reset-password
+Content-Type: {{json}}
+
+{
+  "email": "zeyad@gmail.com",
+  "code": "123456",
+  "newPassword": "12345678"
+}
+
+### Login with Google
+POST {{base}}/auth/login-with-google
+Content-Type: {{json}}
+
+{
+  "idToken": "GOOGLE_ID_TOKEN_HERE"
+}
+
+### Enable 2FA (request code) - requires auth cookie
+POST {{base}}/auth/2fa/enable
+
+### Confirm 2FA enable - requires auth cookie
+POST {{base}}/auth/2fa/enable/confirm
+Content-Type: {{json}}
+
+{
+  "code": "123456"
+}
+
+### Confirm 2FA login
+POST {{base}}/auth/login/2fa/confirm
+Content-Type: {{json}}
+
+{
+  "email": "zeyad@gmail.com",
+  "code": "123456"
+}
+
+### Get all users
+GET {{base}}/user/get-all-users
+
+### Send message (anonymous sender to receiver) - requires auth cookie
+POST {{base}}/message
+Content-Type: {{json}}
+
+{
+  "receiver": "RECEIVER_USER_ID",
+  "content": "Hello from anonymous sender"
+}
+
+### Get my received messages - requires auth cookie
+GET {{base}}/message
+
+### Create identity request for a message - requires auth cookie
+POST {{base}}/message/MESSAGE_ID/identity-requests
+
+### Get identity requests I received as sender - requires auth cookie
+GET {{base}}/message/identity-requests
+
+### Get one identity request - requires auth cookie
+GET {{base}}/message/identity-requests/REQUEST_ID
+
+### Decide identity request (accepted/rejected) - requires auth cookie
+PATCH {{base}}/message/identity-requests/REQUEST_ID
+Content-Type: {{json}}
+
+{
+  "status": "accepted"
+}
+
+### Create conversation from accepted identity request - requires auth cookie
+POST {{base}}/message/identity-requests/REQUEST_ID/conversation
+
+### Send conversation message - requires auth cookie
+POST {{base}}/message/conversations/CONVERSATION_ID/messages
+Content-Type: {{json}}
+
+{
+  "content": "Hello in conversation"
+}
+
+### Get conversation messages - requires auth cookie
+GET {{base}}/message/conversations/CONVERSATION_ID/messages
+
+### Delete message (soft delete) - requires auth cookie
+DELETE {{base}}/message/MESSAGE_ID
